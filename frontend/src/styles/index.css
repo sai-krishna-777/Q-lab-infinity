@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+
+@theme {
+  --color-void: #050816;
+  --color-deep: #0a1030;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #dbe4ff;
+  font-family: var(--font-sans);
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgb(59 130 246 / 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 10%, rgb(139 92 246 / 0.16), transparent 60%),
+    linear-gradient(rgb(148 163 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 255 / 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(160deg, rgb(24 34 80 / 0.55), rgb(10 16 48 / 0.6));
+    border: 1px solid rgb(129 140 248 / 0.18);
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px -20px rgb(34 211 238 / 0.25);
+    backdrop-filter: blur(12px);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.65rem;
+    border: 1px solid rgb(129 140 248 / 0.3);
+    background: rgb(30 41 99 / 0.45);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: rgb(34 211 238 / 0.7);
+    background: rgb(56 70 150 / 0.5);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    border-color: transparent;
+    background: linear-gradient(100deg, #0891b2, #4f46e5 60%, #7c3aed);
+    color: white;
+    box-shadow: 0 0 24px -6px rgb(99 102 241 / 0.8);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(100deg, #06b6d4, #6366f1 60%, #8b5cf6);
+  }
+  .btn-active {
+    border-color: #22d3ee;
+    background: rgb(8 145 178 / 0.35);
+  }
+  .field {
+    width: 100%;
+    min-height: 2.5rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgb(129 140 248 / 0.3);
+    background: rgb(7 11 34 / 0.85);
+    padding: 0.4rem 0.7rem;
+    font-size: 0.9rem;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93a4d9;
+  }
+  .prose-lab p {
+    margin: 0.6rem 0;
+    line-height: 1.7;
+    color: #c3cff5;
+  }
+  .prose-lab ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    color: #c3cff5;
+    line-height: 1.7;
+  }
+  .prose-lab h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-weight: 600;
+    color: #a5f3fc;
+  }
+  .prose-lab code {
+    font-family: var(--font-mono);
+    background: rgb(99 102 241 / 0.18);
+    border-radius: 0.3rem;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+  .prose-lab pre {
+    overflow-x: auto;
+    background: #040615;
+    border: 1px solid rgb(129 140 248 / 0.2);
+    border-radius: 0.6rem;
+    padding: 0.8rem;
+    font-size: 0.8rem;
+  }
+  .prose-lab pre code {
+    background: none;
+    padding: 0;
+    overflow-wrap: normal;
+  }
+  .scroll-x {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: #22d3ee;
+  min-height: 2rem;
+  touch-action: pan-y;
+}
+
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
